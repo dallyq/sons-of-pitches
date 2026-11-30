@@ -1,0 +1,813 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    padding: 0 36px;
+    background-color: #fff;
+}
+
+/* Badge sits on the left and hangs over the bottom of the bar */
+.navbar-logo {
+    position: absolute;
+    top: 10px;
+    left: 36px;
+}
+
+.navbar-logo img {
+    display: block;
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #fff, 0 4px 14px rgba(2, 27, 78, 0.25);
+    animation: badge-roll 1.4s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+/* Rolls in from off-screen left like a ball; the turn matches the distance travelled */
+@keyframes badge-roll {
+    from {
+        transform: translateX(-320px) rotate(-305deg);
+    }
+
+    to {
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar-logo img {
+        animation: none;
+    }
+}
+
+.navbar-links {
+    display: flex;
+    gap: 4px;
+}
+
+.navbar-links a {
+    padding: 18px 12px;
+    color: #111;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.navbar-links a:hover {
+    color: #707072;
+}
+
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #021b4e;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.intro {
+    padding: 80px 36px;
+    text-align: center;
+}
+
+.intro h1 {
+    color: #021b4e;
+    font-family: "Archivo", sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.intro-lion {
+    height: 0.686em;
+    margin-left: 0.2em;
+}
+
+.intro-text {
+    max-width: 640px;
+    margin: 16px auto 0;
+    color: #021b4e;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.intro-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #021b4e;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.intro-link:hover {
+    text-decoration: underline;
+}
+
+.standings {
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #fff;
+    color: #021b4e;
+}
+
+.standings-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 20px;
+    color: #fff;
+}
+
+/* Thin white outline that follows the lion's shape so it shows on the dark blue */
+.standings-header img {
+    width: 40px;
+    height: 48px;
+    object-fit: contain;
+    filter:
+        drop-shadow(1.5px 0 0 #fff)
+        drop-shadow(-1.5px 0 0 #fff)
+        drop-shadow(0 1.5px 0 #fff)
+        drop-shadow(0 -1.5px 0 #fff);
+}
+
+.standings-header h3 {
+    font-family: "Archivo", sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.standings-header p {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.standings-table th,
+.standings-table td {
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.standings-table th {
+    font-weight: 500;
+}
+
+.standings-table th:first-child,
+.standings-table td:first-child {
+    width: 56px;
+    padding-left: 24px;
+}
+
+.standings-table th:nth-child(2),
+.standings-table td:nth-child(2) {
+    text-align: left;
+}
+
+.standings-table tbody tr:nth-child(odd) {
+    background-color: #f4f5f8;
+}
+
+/* Our row, highlighted in bright blue */
+.standings-table tbody tr.standings-us {
+    background-color: #1d4ed8;
+    color: #fff;
+}
+
+.standings-team {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.standings-team img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+/* Result of each team's last game */
+.standings-form {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.standings-form.win {
+    background-color: #2fa84f;
+}
+
+.standings-form.loss {
+    background-color: #d92b2b;
+}
+
+.standings-form.draw {
+    background-color: #8a8f99;
+}
+
+.standings-link {
+    display: block;
+    margin: 12px;
+    padding: 18px;
+    border-radius: 4px;
+    background-color: #021b4e;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.standings-link:hover {
+    background-color: #0a2a6e;
+}
+
+.kits {
+    padding: 64px 36px 80px;
+}
+
+.kits h2,
+.fixtures h2,
+.news h2,
+.gallery h2,
+.partners h2,
+.news-card .fixture-header p,
+.kit-card h3,
+.fixture-team span {
+    color: #021b4e;
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.kits h2,
+.fixtures h2,
+.news h2,
+.gallery h2,
+.partners h2,
+.news-card .fixture-header p {
+    font-size: 20px;
+}
+
+.kits-shop {
+    display: inline-block;
+    margin: 4px 0 40px;
+    color: #021b4e;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.kits-shop:hover {
+    text-decoration: underline;
+}
+
+.kits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.kit-card {
+    display: block;
+    text-decoration: none;
+}
+
+.kit-image {
+    position: relative;
+    aspect-ratio: 1200 / 1110;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.kit-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.kit-image .kit-back {
+    opacity: 0;
+}
+
+.kit-card:hover .kit-back {
+    opacity: 1;
+}
+
+.kit-card h3 {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.fixtures {
+    padding: 64px 36px 80px;
+    background-color: #021b4e;
+}
+
+.fixtures h2 {
+    margin-bottom: 24px;    color: #fff;
+}
+
+.fixtures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.fixture-card {
+    padding-bottom: 48px;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #021b4e;
+}
+
+.fixture-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.fixture-comp {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.fixture-header strong {
+    margin-left: 6px;
+}
+
+.fixture-venue {
+    margin: 24px 0 56px;
+    font-size: 13px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.fixture-venue strong {
+    margin-right: 6px;
+}
+
+.fixture-teams {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.fixture-team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.fixture-team img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.fixture-team span {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.fixture-v {
+    font-family: "Archivo", sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    font-stretch: 75%;
+    text-transform: uppercase;
+}
+
+.news {
+    padding: 64px 36px 80px;
+    background-color: #021b4e;
+}
+
+.news h2 {
+    margin-bottom: 24px;    color: #fff;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.news-card {
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #fff;
+    color: #021b4e;
+}
+
+.news-card .fixture-header {
+    min-height: 73px;
+}
+
+.news-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.news-body {
+    padding: 20px 20px 28px;
+}
+
+/* Fixed-height headline keeps every news card the same size;
+   anything longer is cut off with an ellipsis */
+.news-body h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    height: 4.5em;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.gallery {
+    padding: 64px 36px 80px;
+}
+
+.gallery h2 {
+    margin-bottom: 24px;
+}
+
+/* Slideshow, same shape as the hero image */
+.gallery-slides {
+    position: relative;
+    border-radius: 4px;
+    aspect-ratio: 2420 / 1180;
+    overflow: hidden;
+}
+
+.gallery-slides img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.gallery-slides img.active {
+    opacity: 1;
+}
+
+.gallery-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: #021b4e;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.gallery-link:hover {
+    text-decoration: underline;
+}
+
+.subscribe {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 36px;
+    background:
+        radial-gradient(ellipse at 100% 100%, rgba(40, 90, 220, 0.55), transparent 55%),
+        #021b4e;
+    color: #fff;
+}
+
+/* Badge faded into the background on the right */
+.subscribe-badge {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    width: 340px;
+    transform: translateY(-50%);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.subscribe-content {
+    position: relative;
+    max-width: 640px;
+}
+
+.subscribe h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.subscribe-content > p {
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.subscribe-form {
+    display: flex;
+    gap: 12px;
+    max-width: 520px;
+    margin-top: 32px;
+}
+
+.subscribe-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+}
+
+.subscribe-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.subscribe-form input:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.subscribe-form button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #021b4e;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.subscribe-form button:hover {
+    background-color: #e5e9f2;
+}
+
+.subscribe-thanks {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Hidden on screen but still read out by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.partners {
+    padding: 40px 36px 48px;
+}
+
+.partners-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 64px;
+    margin-top: 24px;
+}
+
+.partners-logos img {
+    display: block;
+    width: auto;
+    min-width: 0;
+}
+
+.partner-nike {
+    height: 36px;
+}
+
+.partner-efficiency {
+    height: 96px;
+}
+
+.partner-red-bull {
+    height: 64px;
+}
+
+.partner-xbox {
+    height: 64px;
+}
+
+/* Tablet: the eight nav links no longer fit beside the logo */
+@media (max-width: 960px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        padding: 8px 20px;
+    }
+
+    .navbar-logo {
+        position: static;
+    }
+
+    .navbar-logo img {
+        height: 72px;
+        width: 72px;
+        box-shadow: none;
+    }
+
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+    }
+
+    .navbar.open .navbar-links {
+        display: flex;
+    }
+
+    .navbar-links a {
+        padding: 12px 0;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .fixtures-grid,
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: one kit and one fixture per row */
+@media (max-width: 768px) {
+    .intro {
+        padding: 48px 20px;
+    }
+
+    .intro h1 {
+        font-size: 40px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+    }
+
+    .kits {
+        padding: 48px 20px 56px;
+    }
+
+    .fixtures,
+    .news {
+        padding: 48px 20px 56px;
+    }
+
+    .standings-header {
+        margin-top: 40px;
+    }
+
+    .standings-table {
+        font-size: 14px;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 10px 4px;
+    }
+
+    .standings-table th:first-child,
+    .standings-table td:first-child {
+        width: 36px;
+        padding-left: 12px;
+    }
+
+    .standings-team {
+        gap: 8px;
+    }
+
+    .standings-team img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .gallery {
+        padding: 48px 20px 56px;
+    }
+
+    .partners {
+        padding: 32px 20px 40px;
+    }
+
+    .partners-logos {
+        gap: 16px;
+    }
+
+    .partners-logos .partner-nike {
+        height: 24px;
+    }
+
+    .partners-logos .partner-efficiency {
+        height: 64px;
+    }
+
+    .partners-logos .partner-red-bull {
+        height: 44px;
+    }
+
+    .partners-logos .partner-xbox {
+        height: 36px;
+    }
+
+    .subscribe {
+        padding: 72px 20px;
+    }
+
+    .subscribe-badge {
+        right: -60px;
+        width: 260px;
+    }
+
+    .subscribe h2 {
+        font-size: 44px;
+    }
+
+    .subscribe-content > p {
+        font-size: 16px;
+    }
+
+    .subscribe-form {
+        flex-direction: column;
+    }
+
+    .kits-grid,
+    .fixtures-grid,
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
