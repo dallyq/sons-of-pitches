@@ -69,6 +69,12 @@ body {
     color: #707072;
 }
 
+/* Link for the page you're on */
+.navbar-links a[aria-current="page"] {
+    color: #021b4e;
+    font-weight: 700;
+}
+
 .navbar-toggle {
     display: none;
     flex-direction: column;
@@ -269,6 +275,11 @@ body {
 .news h2,
 .gallery h2,
 .partners h2,
+.about-story h2,
+.about-values h2,
+.about-value h3,
+.sponsors h2,
+.sponsor-body h3,
 .news-card .fixture-header p,
 .kit-card h3,
 .fixture-team span {
@@ -285,6 +296,11 @@ body {
 .news h2,
 .gallery h2,
 .partners h2,
+.about-story h2,
+.about-values h2,
+.about-value h3,
+.sponsors h2,
+.sponsor-body h3,
 .news-card .fixture-header p {
     font-size: 20px;
 }
@@ -711,6 +727,134 @@ body {
     gap: 16px 40px;
 }
 
+/* About page */
+.about-story {
+    max-width: 1000px;
+    padding: 80px 36px;
+    color: #021b4e;
+}
+
+.about-story h2 {
+    margin-bottom: 24px;
+}
+
+.about-story p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.about-story p + p {
+    margin-top: 16px;
+}
+
+.about-values {
+    padding: 64px 36px 80px;
+    background-color: #021b4e;
+}
+
+.about-values h2 {
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-value {
+    padding: 32px 24px;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #021b4e;
+}
+
+.about-value p {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Gallery page: first photo full width, the rest two per row */
+.gallery-page {
+    padding: 0 36px 80px;
+}
+
+.gallery-page-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gallery-page-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2420 / 1180;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gallery-page-grid img:first-child {
+    grid-column: 1 / -1;
+}
+
+/* Sponsors page */
+.sponsors {
+    padding: 64px 36px 80px;
+    background-color: #021b4e;
+}
+
+.sponsors h2 {
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.sponsors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.sponsor-card {
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #fff;
+    color: #021b4e;
+}
+
+.sponsor-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px;
+    padding: 32px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.sponsor-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sponsor-body {
+    padding: 20px 24px 28px;
+}
+
+.sponsor-role {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.sponsor-body p:last-child {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
 /* Tablet: the eight nav links no longer fit beside the logo */
 @media (max-width: 960px) {
     /* Logo on the left, menu button on the far right; links drop down underneath */
@@ -760,6 +904,10 @@ body {
 
     .fixtures-grid,
     .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sponsors-grid {
         grid-template-columns: repeat(2, 1fr);
     }
     .footer-top {
@@ -829,6 +977,39 @@ body {
 
     .partners {
         padding: 32px 20px 40px;
+    }
+
+    .sponsors {
+        padding: 48px 20px 56px;
+    }
+
+    .sponsors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-page {
+        padding: 0 20px 56px;
+    }
+
+    .gallery-page-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-story {
+        padding: 48px 20px;
+    }
+
+    .about-story p {
+        font-size: 16px;
+    }
+
+    .about-values {
+        padding: 48px 20px 56px;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
     }
 
     /* Phones: no link columns, legal links stack into a single column */

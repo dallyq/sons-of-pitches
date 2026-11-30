@@ -23,8 +23,11 @@ if (slides.length > 1) {
 const subscribeForm = document.querySelector(".subscribe-form");
 const subscribeThanks = document.querySelector(".subscribe-thanks");
 
-subscribeForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    subscribeForm.hidden = true;
-    subscribeThanks.hidden = false;
-});
+// Only the home page has the form
+if (subscribeForm) {
+    subscribeForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        subscribeForm.hidden = true;
+        subscribeThanks.hidden = false;
+    });
+}
