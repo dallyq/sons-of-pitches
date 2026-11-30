@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join | Sons of Pitches</title>
+    <link rel="icon" type="image/png" href="images/logos/sons-of-pitches.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="navbar-logo">
+            <img src="images/logos/sons-of-pitches.png" alt="Sons of Pitches FC">
+        </a>
+        <button class="navbar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="navbar-links" id="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fixtures.html">Fixtures</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="charity.html">Charity</a>
+            <a href="sponsors.html">Sponsors</a>
+            <a href="shop.html">Shop</a>
+            <a href="join.html" aria-current="page">Join</a>
+        </nav>
+    </header>
+    <section class="intro">
+        <h1>Join SOP<img src="images/lion.png" alt="" class="intro-lion"></h1>
+        <p class="intro-text">Fancy a game? Fill in the form and we&rsquo;ll add you to the squad WhatsApp group and let you know about the next Saturday at Huddle Parks.</p>
+    </section>
+    <section class="join">
+        <form class="join-form">
+            <div class="join-grid">
+                <div class="join-field">
+                    <label for="join-name">Full name</label>
+                    <input type="text" id="join-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="join-field">
+                    <label for="join-email">Email address</label>
+                    <input type="email" id="join-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="join-field">
+                    <label for="join-phone">WhatsApp number</label>
+                    <input type="tel" id="join-phone" name="phone" autocomplete="tel" required>
+                </div>
+                <div class="join-field">
+                    <label for="join-position">Preferred position</label>
+                    <select id="join-position" name="position">
+                        <option value="">No preference</option>
+                        <option>Goalkeeper</option>
+                        <option>Defender</option>
+                        <option>Midfielder</option>
+                        <option>Forward</option>
+                    </select>
+                </div>
+                <div class="join-field">
+                    <label for="join-experience">Experience</label>
+                    <select id="join-experience" name="experience" required>
+                        <option value="">Choose one</option>
+                        <option>Haven&rsquo;t played since school</option>
+                        <option>Kick about now and then</option>
+                        <option>Play regularly</option>
+                    </select>
+                </div>
+                <div class="join-field">
+                    <label for="join-heard">How did you hear about us?</label>
+                    <select id="join-heard" name="heard">
+                        <option value="">Choose one</option>
+                        <option>A friend or squad member</option>
+                        <option>Social media</option>
+                        <option>Saw us at Huddle Parks</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="join-field">
+                <label for="join-message">Anything else we should know? <span>(optional)</span></label>
+                <textarea id="join-message" name="message" rows="4"></textarea>
+            </div>
+            <label class="join-check">
+                <input type="checkbox" name="consent" required>
+                I&rsquo;m happy to be added to the squad WhatsApp group and contacted about games.
+            </label>
+            <button type="submit">Join the club &rarr;</button>
+        </form>
+        <div class="join-thanks" role="status" hidden>
+            <h2>Welcome to the squad!</h2>
+            <p>Thanks for signing up. We&rsquo;ll be in touch on WhatsApp before the next game.</p>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-column">
+                <h3>Club</h3>
+                <a href="about.html">About SOP</a>
+                <a href="fixtures.html">Fixtures</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="charity.html">Charity</a>
+            </div>
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <a href="join.html">Join the Club</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Feedback</a>
+                <a href="#">Report a Concern</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Sons of Pitches FC. All rights reserved.</p>
+            <nav class="footer-links" aria-label="Legal">
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy &amp; Cookie Policy</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

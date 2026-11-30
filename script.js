@@ -31,3 +31,15 @@ if (subscribeForm) {
         subscribeThanks.hidden = false;
     });
 }
+
+// Join form: no backend is connected yet, so just confirm on screen
+const joinForm = document.querySelector(".join-form");
+const joinThanks = document.querySelector(".join-thanks");
+
+if (joinForm) {
+    joinForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        joinForm.hidden = true;
+        joinThanks.hidden = false;
+    });
+}

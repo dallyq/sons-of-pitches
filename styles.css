@@ -359,6 +359,19 @@ body {
     line-height: 1;
 }
 
+.kit-price {
+    margin-top: 6px;
+    color: #021b4e;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.shop-note {
+    margin: 4px 0 40px;
+    color: #707072;
+    font-size: 14px;
+}
+
 .fixtures {
     padding: 64px 36px 80px;
     background-color: #021b4e;
@@ -855,6 +868,114 @@ body {
     line-height: 1.5;
 }
 
+/* Join page */
+.join {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 36px 80px;
+    color: #021b4e;
+}
+
+.join-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.join-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.join-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.join-field label span {
+    color: #707072;
+    font-weight: 400;
+}
+
+.join-field input,
+.join-field select,
+.join-field textarea {
+    padding: 12px 14px;
+    border: 1px solid #c5cad6;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #021b4e;
+    font: inherit;
+    font-size: 16px;
+}
+
+.join-field textarea {
+    resize: vertical;
+}
+
+.join-field input:focus,
+.join-field select:focus,
+.join-field textarea:focus {
+    border-color: #021b4e;
+    outline: 2px solid #021b4e;
+    outline-offset: 1px;
+}
+
+.join-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 28px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.join-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: #021b4e;
+}
+
+.join-form button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    background-color: #021b4e;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.join-form button:hover {
+    background-color: #0a2a6e;
+}
+
+.join-thanks {
+    padding: 48px 32px;
+    border-radius: 4px;
+    background-color: #021b4e;
+    color: #fff;
+    text-align: center;
+}
+
+.join-thanks h2 {
+    font-family: "Archivo", sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    font-stretch: 75%;
+    text-transform: uppercase;
+}
+
+.join-thanks p {
+    margin-top: 12px;
+    font-size: 18px;
+}
+
 /* Tablet: the eight nav links no longer fit beside the logo */
 @media (max-width: 960px) {
     /* Logo on the left, menu button on the far right; links drop down underneath */
@@ -977,6 +1098,18 @@ body {
 
     .partners {
         padding: 32px 20px 40px;
+    }
+
+    .join {
+        padding: 0 20px 56px;
+    }
+
+    .join-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .join-form button {
+        width: 100%;
     }
 
     .sponsors {
