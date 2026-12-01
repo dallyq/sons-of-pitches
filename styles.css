@@ -843,6 +843,110 @@ body {
 }
 
 /* About page */
+/* Charity story: text on the left, meter on the right, across the full width */
+.about-story.charity-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: none;
+}
+
+/* Fundraising meter: the scale runs R0 to R30m, so R10m sits at 33.3% and R25m at 83.3% */
+.goal-meter {
+    --goal-at: 33.333%;
+    --raised-at: 83.333%;
+    padding: 24px;
+    border-radius: 4px;
+    background-color: #fdeef3;
+}
+
+.goal-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px 24px;
+    margin-bottom: 36px;
+}
+
+.goal-raised {
+    font-size: 16px;
+}
+
+.goal-raised strong {
+    display: block;
+    font-family: "Archivo", sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    font-stretch: 75%;
+    line-height: 1;
+}
+
+.goal-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.goal-track {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background-color: #f7c6d6;
+}
+
+.goal-fill {
+    width: var(--raised-at);
+    height: 100%;
+    border-radius: 4px;
+    background-color: #d6336c;
+    animation: goal-fill 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+@keyframes goal-fill {
+    from {
+        width: 0;
+    }
+}
+
+/* Goal line crosses the bar, with its label above */
+.goal-marker {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    left: var(--goal-at);
+    width: 2px;
+    background-color: #021b4e;
+}
+
+.goal-marker span {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-bottom: 4px;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.goal-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #707072;
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .goal-fill {
+        animation: none;
+    }
+}
+
 .about-story {
     max-width: 1000px;
     padding: 80px 36px;
@@ -1478,6 +1582,11 @@ body {
     .fixtures-grid,
     .news-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charity-story {
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 
     .sponsors-grid {
