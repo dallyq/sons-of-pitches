@@ -4,28 +4,8 @@
     box-sizing: border-box;
 }
 
-/* Football cursor; the hotspot is the centre of the ball */
-:root {
-    --football-cursor: url("images/cursor/football.png") 16 16, pointer;
-}
-
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    cursor: url("images/cursor/football.png") 16 16, auto;
-}
-
-a,
-button,
-select,
-label,
-input[type="checkbox"] {
-    cursor: var(--football-cursor);
-}
-
-/* Keep the normal text cursor where people type */
-input:not([type="checkbox"]),
-textarea {
-    cursor: text;
 }
 
 .navbar {
@@ -123,7 +103,7 @@ textarea {
     padding: 8px 4px;
     border: none;
     background: none;
-    cursor: var(--football-cursor);
+    cursor: pointer;
 }
 
 .navbar-toggle span {
@@ -672,7 +652,7 @@ textarea {
     font: inherit;
     font-size: 16px;
     font-weight: 600;
-    cursor: var(--football-cursor);
+    cursor: pointer;
 }
 
 .subscribe-form button:hover {
@@ -919,7 +899,7 @@ textarea {
 
 .join-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 24px;
     margin-bottom: 20px;
 }
@@ -989,11 +969,95 @@ textarea {
     font: inherit;
     font-size: 16px;
     font-weight: 600;
-    cursor: var(--football-cursor);
+    cursor: pointer;
 }
 
 .join-form button:hover {
     background-color: #0a2a6e;
+}
+
+/* Feedback page: rating options shown as pill buttons */
+.feedback-ratings {
+    margin-bottom: 24px;
+    border: none;
+}
+
+.feedback-ratings legend {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.feedback-ratings-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.feedback-rating {
+    position: relative;
+}
+
+.feedback-rating input {
+    position: absolute;
+    opacity: 0;
+}
+
+.feedback-rating span {
+    display: block;
+    padding: 10px 20px;
+    border: 1px solid #c5cad6;
+    border-radius: 999px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.feedback-rating input:checked + span {
+    border-color: #021b4e;
+    background-color: #021b4e;
+    color: #fff;
+}
+
+.feedback-rating input:focus-visible + span {
+    outline: 2px solid #021b4e;
+    outline-offset: 2px;
+}
+
+/* Report a Concern page */
+.report-notice {
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    border-left: 4px solid #d92b2b;
+    border-radius: 4px;
+    background-color: #fdf0f0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.report-notice strong {
+    display: block;
+}
+
+.report-subheading {
+    margin-top: 32px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.report-subheading span {
+    color: #707072;
+    font-weight: 400;
+}
+
+.report-help {
+    margin: 4px 0 16px;
+    color: #707072;
+    font-size: 14px;
+}
+
+/* Contact form has no tickbox, so the button needs its own gap */
+.contact-submit {
+    margin-top: 28px;
 }
 
 .join-thanks {
