@@ -4,8 +4,28 @@
     box-sizing: border-box;
 }
 
+/* Football cursor; the hotspot is the centre of the ball */
+:root {
+    --football-cursor: url("images/cursor/football.png") 16 16, pointer;
+}
+
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    cursor: url("images/cursor/football.png") 16 16, auto;
+}
+
+a,
+button,
+select,
+label,
+input[type="checkbox"] {
+    cursor: var(--football-cursor);
+}
+
+/* Keep the normal text cursor where people type */
+input:not([type="checkbox"]),
+textarea {
+    cursor: text;
 }
 
 .navbar {
@@ -32,18 +52,39 @@ body {
     width: 120px;
     border-radius: 50%;
     box-shadow: 0 0 0 4px #fff, 0 4px 14px rgba(2, 27, 78, 0.25);
-    animation: badge-roll 1.4s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    animation: badge-kick 1.6s both;
 }
 
-/* Rolls in from off-screen left like a ball; the turn matches the distance travelled */
-@keyframes badge-roll {
-    from {
-        transform: translateX(-320px) rotate(-305deg);
+/* Kicked in from off-screen left: flies in fast, slows down,
+   overshoots its spot and rocks left and right before settling */
+@keyframes badge-kick {
+    0% {
+        transform: translateX(-400px) rotate(-360deg);
+        animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
     }
 
-    to {
+    55% {
+        transform: translateX(14px) rotate(12deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    72% {
+        transform: translateX(-7px) rotate(-6deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    86% {
+        transform: translateX(3px) rotate(3deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    100% {
         transform: translateX(0) rotate(0);
     }
+}
+
+.badge-kicked .navbar-logo img {
+    animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,7 +123,7 @@ body {
     padding: 8px 4px;
     border: none;
     background: none;
-    cursor: pointer;
+    cursor: var(--football-cursor);
 }
 
 .navbar-toggle span {
@@ -631,7 +672,7 @@ body {
     font: inherit;
     font-size: 16px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--football-cursor);
 }
 
 .subscribe-form button:hover {
@@ -948,7 +989,7 @@ body {
     font: inherit;
     font-size: 16px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--football-cursor);
 }
 
 .join-form button:hover {
