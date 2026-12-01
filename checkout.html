@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sons of Pitches</title>
+    <link rel="icon" type="image/png" href="images/logos/sons-of-pitches.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Only kick the badge in on the first page of a visit
+        if (sessionStorage.getItem("badgeKicked")) {
+            document.documentElement.classList.add("badge-kicked");
+        }
+        sessionStorage.setItem("badgeKicked", "yes");
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="navbar-logo">
+            <img src="images/logos/sons-of-pitches.png" alt="Sons of Pitches FC">
+        </a>
+        <a href="cart.html" class="navbar-cart" aria-label="Cart">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"></path>
+                <path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path>
+            </svg>
+            <span class="navbar-cart-count" hidden>0</span>
+        </a>
+        <button class="navbar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="navbar-links" id="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fixtures.html">Fixtures</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="charity.html">Charity</a>
+            <a href="sponsors.html">Sponsors</a>
+            <a href="shop.html">Shop</a>
+            <a href="join.html">Join</a>
+        </nav>
+    </header>
+    <section class="intro">
+        <h1>Checkout<img src="images/lion.png" alt="" class="intro-lion"></h1>
+    </section>
+    <section class="cart">
+        <p class="checkout-demo" role="note">Demo checkout: no payment is taken and none of your details are sent anywhere.</p>
+        <div class="cart-layout" id="checkout-layout">
+            <form class="checkout-form" id="checkout-form">
+                <fieldset>
+                    <legend>Contact</legend>
+                    <div class="join-grid">
+                        <div class="join-field">
+                            <label for="co-name">Full name</label>
+                            <input type="text" id="co-name" name="name" autocomplete="name" required>
+                        </div>
+                        <div class="join-field">
+                            <label for="co-email">Email address</label>
+                            <input type="email" id="co-email" name="email" autocomplete="email" required>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Delivery</legend>
+                    <div class="delivery-options">
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="collect" data-cost="0" checked>
+                            <span><strong>Collect on match day</strong> Huddle Parks, next Saturday <em>Free</em></span>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="post" data-cost="100">
+                            <span><strong>Delivery</strong> 5 to 7 working days <em>R100</em></span>
+                        </label>
+                    </div>
+                    <div class="address-fields" id="address-fields" hidden>
+                        <div class="join-field">
+                            <label for="co-address">Street address</label>
+                            <input type="text" id="co-address" name="address" autocomplete="street-address">
+                        </div>
+                        <div class="join-grid">
+                            <div class="join-field">
+                                <label for="co-city">City</label>
+                                <input type="text" id="co-city" name="city" autocomplete="address-level2">
+                            </div>
+                            <div class="join-field">
+                                <label for="co-postcode">Postal code</label>
+                                <input type="text" id="co-postcode" name="postcode" autocomplete="postal-code" inputmode="numeric">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Payment</legend>
+                    <div class="join-field">
+                        <label for="co-card-name">Name on card</label>
+                        <input type="text" id="co-card-name" name="card-name" autocomplete="off" required>
+                    </div>
+                    <div class="join-field">
+                        <label for="co-card-number">Card number</label>
+                        <input type="text" id="co-card-number" name="card-number" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="19" pattern="[0-9 ]{19}" required>
+                    </div>
+                    <div class="join-grid">
+                        <div class="join-field">
+                            <label for="co-expiry">Expiry date</label>
+                            <input type="text" id="co-expiry" name="expiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" required>
+                        </div>
+                        <div class="join-field">
+                            <label for="co-cvc">Security code</label>
+                            <input type="text" id="co-cvc" name="cvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" pattern="[0-9]{3,4}" required>
+                        </div>
+                    </div>
+                </fieldset>
+                <button type="submit" class="checkout-button" id="checkout-pay">Pay now</button>
+            </form>
+            <aside class="order-summary">
+                <h2>Order Summary</h2>
+                <ul class="summary-items" id="summary-items"></ul>
+                <dl>
+                    <div><dt>Subtotal</dt><dd id="summary-subtotal">R0</dd></div>
+                    <div><dt>Delivery</dt><dd id="summary-delivery">Free</dd></div>
+                    <div class="summary-total"><dt>Total</dt><dd id="summary-total">R0</dd></div>
+                </dl>
+            </aside>
+        </div>
+        <div class="cart-empty" id="checkout-empty" hidden>
+            <p>Your cart is empty, so there&rsquo;s nothing to check out.</p>
+            <a href="shop.html" class="checkout-button">Shop the 26/27 kits &rarr;</a>
+        </div>
+        <div class="join-thanks" id="checkout-done" role="status" hidden>
+            <h2>Order confirmed!</h2>
+            <p>Thanks for your order. Your order number is <strong id="order-number"></strong>.</p>
+            <p>This was a demo, so no payment was taken.</p>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-column">
+                <h3>Club</h3>
+                <a href="about.html">About SOP</a>
+                <a href="fixtures.html">Fixtures</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="charity.html">Charity</a>
+            </div>
+            <div class="footer-column">
+                <h3>Get Involved</h3>
+                <a href="join.html">Join the Club</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="report.html">Report a Concern</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Sons of Pitches FC. All rights reserved.</p>
+            <nav class="footer-links" aria-label="Legal">
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy &amp; Cookie Policy</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

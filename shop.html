@@ -22,6 +22,13 @@
         <a href="index.html" class="navbar-logo">
             <img src="images/logos/sons-of-pitches.png" alt="Sons of Pitches FC">
         </a>
+        <a href="cart.html" class="navbar-cart" aria-label="Cart">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"></path>
+                <path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path>
+            </svg>
+            <span class="navbar-cart-count" hidden>0</span>
+        </a>
         <button class="navbar-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-links">
             <span></span>
             <span></span>
@@ -46,46 +53,85 @@
         <h2>26/27 Kit</h2>
         <p class="shop-note">Hover over a shirt to see the back.</p>
         <div class="kits-grid">
-            <a href="#" class="kit-card">
+            <article class="kit-card shop-item" data-id="home" data-name="Home Kit" data-price="650" data-image="images/kits/home-front.jpg">
                 <div class="kit-image">
                     <img src="images/kits/home-front.jpg" alt="Home kit, front">
                     <img src="images/kits/home-back.jpg" alt="Home kit, back" class="kit-back">
                 </div>
                 <h3>Home Kit</h3>
                 <p class="kit-price">R650</p>
-            </a>
-            <a href="#" class="kit-card">
+                <div class="shop-controls">
+                    <label for="size-home" class="visually-hidden">Size</label>
+                    <select id="size-home" class="shop-size">
+                        <option value="">Select size</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                    </select>
+                    <button type="button" class="shop-add">Add to cart</button>
+                </div>
+                <p class="shop-message" role="status"></p>
+            </article>
+            <article class="kit-card shop-item" data-id="away" data-name="Away Kit" data-price="650" data-image="images/kits/away-front.jpg">
                 <div class="kit-image">
                     <img src="images/kits/away-front.jpg" alt="Away kit, front">
                     <img src="images/kits/away-back.jpg" alt="Away kit, back" class="kit-back">
                 </div>
                 <h3>Away Kit</h3>
                 <p class="kit-price">R650</p>
-            </a>
-            <a href="#" class="kit-card">
+                <div class="shop-controls">
+                    <label for="size-away" class="visually-hidden">Size</label>
+                    <select id="size-away" class="shop-size">
+                        <option value="">Select size</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                    </select>
+                    <button type="button" class="shop-add">Add to cart</button>
+                </div>
+                <p class="shop-message" role="status"></p>
+            </article>
+            <article class="kit-card shop-item" data-id="goalie" data-name="Goalkeeper Kit" data-price="700" data-image="images/kits/goalie-front.jpg">
                 <div class="kit-image">
                     <img src="images/kits/goalie-front.jpg" alt="Goalkeeper kit, front">
                     <img src="images/kits/goalie-back.jpg" alt="Goalkeeper kit, back" class="kit-back">
                 </div>
                 <h3>Goalkeeper Kit</h3>
                 <p class="kit-price">R700</p>
-            </a>
+                <div class="shop-controls">
+                    <label for="size-goalie" class="visually-hidden">Size</label>
+                    <select id="size-goalie" class="shop-size">
+                        <option value="">Select size</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                    </select>
+                    <button type="button" class="shop-add">Add to cart</button>
+                </div>
+                <p class="shop-message" role="status"></p>
+            </article>
         </div>
     </section>
     <section class="about-values">
-        <h2>How to Order</h2>
+        <h2>Good to Know</h2>
         <div class="about-values-grid">
             <article class="about-value">
-                <h3>Pick your kit</h3>
-                <p>Choose from the home, away or goalkeeper shirt.</p>
+                <h3>Free match-day collection</h3>
+                <p>Choose collection at checkout and pick up your shirt at Huddle Parks on our next Saturday.</p>
             </article>
             <article class="about-value">
-                <h3>Send us your size</h3>
-                <p>Message the squad WhatsApp group with your kit, size and any name and number for the back.</p>
+                <h3>Delivery for R100</h3>
+                <p>Prefer it posted? We deliver anywhere in South Africa within 5 to 7 working days.</p>
             </article>
             <article class="about-value">
-                <h3>Collect on match day</h3>
-                <p>Pay and pick up your shirt at Huddle Parks on our next Saturday.</p>
+                <h3>Easy size swaps</h3>
+                <p>Wrong size? Bring it back unworn on match day and we&rsquo;ll swap it.</p>
             </article>
         </div>
     </section>
